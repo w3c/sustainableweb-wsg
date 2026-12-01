@@ -1,7 +1,7 @@
 {
 	"title": "Web Sustainability Guidelines",
 	"edition": "Group Note Draft",
-	"lastModified": "2026-08-25",
+	"lastModified": "2026-12-01",
 	"category": [
 		{
 			"id": "1",
@@ -263,8 +263,8 @@
 							"description": "Use animation only when it supports the user experience or helps users understand content or actions."
 						},
 						{
-							"id": "avoid-overburdening",
-							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#avoid-overburdening",
+							"id": "avoiding-overburdening",
+							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#avoiding-overburdening",
 							"title": "Avoiding overburdening",
 							"description": "Limit the number and frequency of animations to reduce distraction, minimize resource use, and maintain expected device performance. Set a maximum number of replays or iterations."
 						},
@@ -340,20 +340,20 @@
 					"subheading": "Reduce paper use through digital-first workflows, optimize and reuse accessible downloadable documents, and provide clear, user-controlled document previews and formats.",
 					"criteria": [
 						{
-							"id": "printing-documents",
-							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#printing-documents",
+							"id": "printed-documents",
+							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#printed-documents",
 							"title": "Printed documents",
 							"description": "Design workflows to reduce the need for paper documents. When paper use is necessary, reduce paper use through efficient print layouts and minimal page counts. Include print style sheets and test them with real content. Encourage the use of digital formats instead of paper storage and archiving."
 						},
 						{
-							"id": "optimize-documents",
-							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#optimize-documents",
+							"id": "optimized-documents",
+							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#optimized-documents",
 							"title": "Optimized documents",
 							"description": "Optimize and compress downloadable documents, provide them in accessible formats that suit different user needs, and choose open, widely supported formats (such as HTML) over proprietary file formats."
 						},
 						{
-							"id": "optimize-delivery",
-							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#optimize-delivery",
+							"id": "optimized-delivery",
+							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#optimized-delivery",
 							"title": "Optimized delivery",
 							"description": "Avoid duplicating work. When a document is reused, generate and store it once on the server so it can be reused efficiently, preferably on a cookie-free domain."
 						},
@@ -427,7 +427,7 @@
 							"description": "Use usability testing, real user metrics, and user interviews throughout product development. Measure the impact of findings and check whether released features meet user needs and internal goals."
 						}
 					],
-					"tags": ["Accessibility", "Education", "Governance", "Ideation", "KPIs", "Research", "Social Equity", "Strategy", "UI", "Usability"]
+					"tags": ["Accessibility", "Education", "Governance", "Ideation", "KPIs", "Privacy", "Research", "Social Equity", "Strategy", "UI", "Usability"]
 				},
 				{
 					"id": "provide-cross-platform-compatibility-support",
@@ -551,9 +551,9 @@
 					"tags": ["Accessibility", "CSS", "JavaScript", "Patterns", "Performance"]
 				},
 				{
-					"id": "treat-third-parties-the-same-as-first-parties",
-					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#treat-third-parties-the-same-as-first-parties",
-					"guideline": "Treat third parties the same as first parties",
+					"id": "give-third-party-sustainability-impacts-equal-consideration",
+					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#give-third-party-sustainability-impacts-equal-consideration",
+					"guideline": "Give third-party sustainability impacts equal consideration",
 					"subheading": "Minimize and carefully manage third-party services by using lightweight, user-controlled integrations that are loaded only when needed.",
 					"criteria": [
 						{
@@ -743,7 +743,7 @@
 							"description": "Only call client-side or server-side APIs when needed. Ensure only data required for the task is included in requests and responses."
 						}
 					],
-					"example": "const audio = document.querySelector(\"audio\");\r\n\/\/ Handle page visibility change:\r\n\/\/ - If the page is hidden, pause the video\r\n\/\/ - If the page is shown, play the video\r\ndocument.addEventListener(\"visibilitychange\", () => {\r\nif (document.hidden) {\r\n\taudio.pause();\r\n} else {\r\n\taudio.play();\r\n}\r\n});",
+					"example": "const audio = document.querySelector(\"audio\");\nlet wasPlaying = false;\n\n// Handle page visibility change:\n// - If the page is hidden, remember whether audio was playing and pause it\n// - If the page is shown, resume audio only if it was previously playing\ndocument.addEventListener(\"visibilitychange\", () => {\n  if (document.hidden) {\n    wasPlaying = !audio.paused;\n    audio.pause();\n  } else if (wasPlaying) {\n    wasPlaying = false;\n    audio.play();\n  }\n});",
 					"tags": ["Accessibility", "JavaScript", "Privacy", "Security"]
 				},
 				{
@@ -887,7 +887,7 @@
 							"description": "Apply data lifecycle and governance controls such as Time-to-Live (TTL), use of non-sensitive identifiers, de-identification, and minimization of stored data in line with purpose limitation principles."
 						}
 					],
-					"example": "$value = get_post_meta( int $post_id, string $key = '', bool $single = false ): mixed",
+					"example": "// Retrieve all metadata for a post in one call\n$metadata = get_post_meta( $post_id );\n\n// Access individual values\n$title = $metadata['custom_title'][0] ?? '';\n$description = $metadata['custom_description'][0] ?? '';",
 					"tags": ["Networking", "Performance"]
 				}
 			]
@@ -967,7 +967,7 @@
 							"description": "Keep essential content and functionality available during network interruptions. Provide offline access using web platform capabilities, such as Progressive Web Applications (PWAs), Service Workers, Web Workers, or local storage."
 						}
 					],
-					"example": "<IfModule mod_expires.c>\r\n\tExpiresActive on\r\n\t# Default: Fallback\r\n\tExpiresDefault                                      \"access plus 1 year\"\r\n\t# Specific: Assets\r\n\tExpiresByType image\/x-icon                          \"access plus 1 week\"\r\n\tExpiresByType application\/rss+xml                   \"access plus 1 hour\"\r\n\tExpiresByType application\/json                      \"access\"\r\n<\/IfModule>",
+					"example": "<IfModule mod_expires.c>\n    ExpiresActive on\n\n    # Specific: Assets\n    ExpiresByType image/x-icon \"access plus 1 week\"\n    ExpiresByType application/rss+xml \"access plus 1 hour\"\n    ExpiresByType application/json \"access\"\n</IfModule>",
 					"tags": ["Accessibility", "Assets", "HTML", "JavaScript", "Networking", "Performance", "Security", "Software"]
 				},
 				{
@@ -1168,7 +1168,7 @@
 							"id": "lowest-requirements",
 							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#lowest-requirements",
 							"title": "Lowest requirements",
-							"description": "Select infrastructure that meets your requirements and customer agreements without unnecessary over-provisioning. Provision capacity based on expected demand, with allowances for exceptional and hostile demand, while simultaneously ensuring all availability, recovery, security, and resilience requirements can be met."
+							"description": "Select infrastructure that meets your requirements and customer agreements without unnecessary over-provisioning. Provision capacity based on expected demand, with allowances for exceptional and hostile demand, while simultaneously ensuring all availability, recovery, security, and resilience requirements can be met. Where appropriate, use autoscaling to adjust infrastructure capacity in response to changing demand."
 						}
 					],
 					"tags": ["E-Waste", "Hardware", "Performance", "Security"]
@@ -1220,9 +1220,9 @@
 			"shortName": "Business and Product",
 			"guidelines": [
 				{
-					"id": "have-an-ethical-and-sustainable-product-strategy",
-					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#have-an-ethical-and-sustainable-product-strategy",
-					"guideline": "Have an ethical and sustainable product strategy",
+					"id": "make-responsible-product-decisions",
+					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#make-responsible-product-decisions",
+					"guideline": "Make responsible product decisions",
 					"subheading": "Implement organizational practices around ethics, sustainability, and responsible data use. Publish and maintain policies that demonstrate their implementation.",
 					"criteria": [
 						{
@@ -1262,7 +1262,7 @@
 							"id": "advocate-for-sustainability",
 							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#advocate-for-sustainability",
 							"title": "Advocate for sustainability",
-							"description": "Assign clear responsibility for digital sustainability by appointing a sustainability lead with specific digital expertise and providing them with the resources, budget, tools, and time they need to achieve their stated goals. In some organizations, expanding this into a climate working group comprising motivated individuals can add further benefits."
+							"description": "Assign clear responsibility for digital sustainability by appointing a sustainability lead with specific digital expertise and providing them with the resources, budget, tools, and time they need to achieve their stated goals. In some organizations, expanding this into a sustainability working group comprising motivated individuals can add further benefits."
 						}
 					],
 					"tags": ["Accessibility", "Education", "Ideation", "Marketing", "Privacy", "Social Equity"]
@@ -1304,7 +1304,7 @@
 							"description": "Encourage leadership, teams, and individuals to make progress toward their training goals by recognizing completion, allocating time for sustainability-related activities, and providing incentives and benefits."
 						}
 					],
-					"tags": ["Content", "Education", "Marketing", "Reporting"]
+					"tags": ["Accessibility", "Content", "Education", "Marketing", "Reporting"]
 				},
 				{
 					"id": "communicate-the-environmental-impact-of-user-choices",
@@ -1385,9 +1385,9 @@
 					"tags": ["Governance", "KPIs"]
 				},
 				{
-					"id": "support-mandatory-disclosures-and-reporting",
-					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#support-mandatory-disclosures-and-reporting",
-					"guideline": "Support mandatory disclosures and reporting",
+					"id": "ensure-transparent-sustainability-reporting",
+					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#ensure-transparent-sustainability-reporting",
+					"guideline": "Ensure transparent sustainability reporting",
 					"subheading": "Publish transparent, standards-aligned sustainability reports that track progress over time and clearly explain real impact reductions without misleading reporting.",
 					"criteria": [
 						{
@@ -1548,9 +1548,9 @@
 					"tags": ["Accessibility", "AI", "E-Waste", "Ideation", "Reporting", "Security", "Software"]
 				},
 				{
-					"id": "provide-a-supplier-standards-of-practice-document",
-					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#provide-a-supplier-standards-of-practice-document",
-					"guideline": "Provide a supplier standards of practice document",
+					"id": "work-with-suppliers-to-improve-sustainability",
+					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#work-with-suppliers-to-improve-sustainability",
+					"guideline": "Work with suppliers to improve sustainability",
 					"subheading": "Select and work with suppliers based on sustainability principles, measure their impact, and transparently publish partnership outcomes.",
 					"criteria": [
 						{
@@ -1830,7 +1830,7 @@
 							"description": "Establish baseline measurements and track improvements over time. Require that improvement claims are supported by evidence."
 						}
 					],
-					"example": "[\r\n{\r\n\t\"resourceSizes\": [],\r\n\t\"timings\": [\r\n\t{\r\n\t\t\"metric\": \"largest-contentful-paint\",\r\n\t\t\"budget\": 2500\r\n\t},\r\n\t{\r\n\t\t\"metric\": \"max-potential-fid\",\r\n\t\t\"budget\": 100\r\n\t},\r\n\t{\r\n\t\t\"metric\": \"cumulative-layout-shift\",\r\n\t\t\"budget\": 0.1\r\n\t}\r\n\t]\r\n}\r\n]",
+					"example": "[\r\n{\r\n\t\"resourceSizes\": [],\r\n\t\"timings\": [\r\n\t{\r\n\t\t\"metric\": \"largest-contentful-paint\",\r\n\t\t\"budget\": 2500\r\n\t},\r\n\t{\r\n\t\t\"metric\": \"interaction-to-next-paint\",\r\n\t\t\"budget\": 200\r\n\t},\r\n\t{\r\n\t\t\"metric\": \"cumulative-layout-shift\",\r\n\t\t\"budget\": 0.1\r\n\t}\r\n\t]\r\n}\r\n]",
 					"tags": ["Accessibility", "Ideation", "KPIs", "Performance", "Research", "Usability"]
 				},
 				{
