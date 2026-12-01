@@ -263,9 +263,9 @@
 							"description": "Use animation only when it supports the user experience or helps users understand content or actions."
 						},
 						{
-							"id": "avoiding-overburdening",
-							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#avoiding-overburdening",
-							"title": "Avoiding overburdening",
+							"id": "avoid-overburdening",
+							"url": "https://www.w3.org/TR/web-sustainability-guidelines/#avoid-overburdening",
+							"title": "Avoid overburdening",
 							"description": "Limit the number and frequency of animations to reduce distraction, minimize resource use, and maintain expected device performance. Set a maximum number of replays or iterations."
 						},
 						{
@@ -1175,7 +1175,7 @@
 				},
 				{
 					"id": "store-data-according-to-the-needs-of-your-users",
-					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-your-users",
+					"url": "https://www.w3.org/TR/web-sustainability-guidelines/#store-data-according-to-the-needs-of-users",
 					"guideline": "Store data according to the needs of your users",
 					"subheading": "Regularly manage and reduce stored data (including content, logs, media, and downloads) using retention, compression, and lifecycle policies, while maintaining efficient access to long-term assets.",
 					"criteria": [
